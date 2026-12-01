@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Same Biome version as the pre-commit hook (and biome.json's $schema), so
+      # Same Biome version as the pre-commit hook, so
       # a Dependabot bump of .pre-commit-config.yaml also moves this job.
       - name: Read Biome version from .pre-commit-config.yaml
         id: biome-version
