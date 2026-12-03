@@ -1,5 +1,6 @@
 # ha-uv-card
 
+<!-- ha-marketplace:exclude-start -->
 [![Marketplace](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![HACS Validation](https://github.com/juju35/ha-uv-card/actions/workflows/hacs.yml/badge.svg)](https://github.com/juju35/ha-uv-card/actions/workflows/hacs.yml)
 [![Validate](https://github.com/juju35/ha-uv-card/actions/workflows/validate.yml/badge.svg)](https://github.com/juju35/ha-uv-card/actions/workflows/validate.yml)
@@ -7,6 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/juju35/ha-uv-card)](https://github.com/juju35/ha-uv-card/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/juju35/ha-uv-card/blob/main/LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
+<!-- ha-marketplace:exclude-end -->
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-uv-card/main/images/icon.svg" alt="UV Index Card" width="120"></p>
 
@@ -53,6 +55,7 @@ The card reads a UV index from any Home Assistant entity that has one, for examp
 - Home Assistant 2024.11 or later
 - A sensor whose state is the UV index (e.g. from [OpenUV](https://www.home-assistant.io/integrations/openuv/) or a weather station), or a weather entity that has a `uv_index` attribute (e.g. [Met.no](https://www.home-assistant.io/integrations/met/))
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (recommended)
@@ -73,6 +76,7 @@ The Marketplace registers the dashboard resource for you: `/local/community/ha-u
 1. Download `ha-uv-card.js` and the `ha-uv-card.i18n.*.js` translation files from the [latest release](https://github.com/juju35/ha-uv-card/releases/latest) (icons included)
 2. Copy them all to `/config/www/ha-uv-card/` (without the translation files, the cards show in English)
 3. Add the resource in **Settings → Dashboards → Resources**: `/local/ha-uv-card/ha-uv-card.js`, type **JavaScript module**
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
