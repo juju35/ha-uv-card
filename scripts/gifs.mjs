@@ -42,7 +42,15 @@ const captureGif = (file, value) => async (page, clip) => {
     const root = el.shadowRoot;
     // Start the transitions now, then hold every clock: the frames below set them.
     getComputedStyle(root.querySelector(".marker")).transform;
-    window.__uvAnims = root.getAnimations();
+    // Collected from the document and every shadow root: a root's getAnimations() includes the animations of
+    // ::before / ::after, which Element.getAnimations() leaves out.
+    const anims = new Set();
+    const walk = (r) => {
+      for (const a of r.getAnimations()) anims.add(a);
+      for (const e of r.querySelectorAll("*")) if (e.shadowRoot) walk(e.shadowRoot);
+    };
+    walk(document);
+    window.__uvAnims = [...anims];
     for (const a of window.__uvAnims) a.pause();
     const svg = root.querySelector(".icon svg");
     svg.pauseAnimations();

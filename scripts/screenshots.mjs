@@ -68,7 +68,11 @@ const pageHtml = (theme, width) => `<!doctype html><html><head><meta charset="ut
 // Renders each shot { file, type, theme, width, config, hass?, after? } into screenshots/<file>.png.
 // extra: more stand-in elements, as script source.
 export async function render(shots, { icons = {}, hass = {}, extra = "" } = {}) {
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  // --disable-partial-raster: whole tiles are repainted, so anti-aliased edges never depend on the frames drawn before.
+  const browser = await chromium.launch({
+    args: ["--disable-partial-raster"],
+    ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}),
+  });
   for (const s of shots) {
     // A fresh page per shot: the scripts declare top-level constants
     const page = await browser.newPage({ deviceScaleFactor: 2, viewport: { width: 1000, height: 2000 } });
