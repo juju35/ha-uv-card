@@ -1225,3 +1225,9 @@ test("the editor offers show_advice and the icon", () => {
   const layout = form.schema.find((f) => f.type === "grid").schema.find((f) => f.name === "layout");
   assert.equal(layout.selector.select.options[0].value, "vertical", "the default comes first");
 });
+
+test("charter: no filled button — the card has no button, the whole card is the control", () => {
+  assert.doesNotMatch(source, /<button|createElement\(["']button["']\)/);
+  const root = render(5);
+  assert.equal(root.querySelector("button"), null);
+});
