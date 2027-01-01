@@ -6,4 +6,4 @@ export default { name: "UV-indeks", low: "Lav", moderate: "Moderat", high: "Høj
       max_uv: "Maks.", protection: "Beskyttelse", protection_now: "Beskyttelse nødvendig", ed_max_entity: "Sensor for maksimalt UV-indeks", ed_protection_entity: "Sensor for beskyttelsesperiode",
       advice_low: "Ingen beskyttelse nødvendig", advice_moderate: "Solbriller · SPF 30+ midt på dagen", advice_high: "SPF 30+ · hat · skygge midt på dagen",
       advice_very_high: "Undgå solen {from}–{to}", advice_extreme: "Bliv indenfor, hvis det er muligt", ed_show_advice: "Vis beskyttelsesrådet", ed_icon: "Ikon (animeret som standard)",
-      ed_illustration: "Animeret illustration", ed_illustration_theme: "Illustrationens tema", theme_auto: "Automatisk (følger temaet)", theme_day: "Dag", theme_night: "Nat" };
+      ed_animations: "Animationer", ed_illustration: "Animeret illustration", ed_illustration_theme: "Illustrationens tema", theme_auto: "Automatisk (følger temaet)", theme_day: "Dag", theme_night: "Nat" };

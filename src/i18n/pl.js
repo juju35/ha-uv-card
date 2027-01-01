@@ -6,4 +6,4 @@ export default { name: "Indeks UV", low: "Niski", moderate: "Umiarkowany", high:
       max_uv: "Maks.", protection: "Ochrona", protection_now: "Wymagana ochrona", ed_max_entity: "Czujnik maksymalnego indeksu UV", ed_protection_entity: "Czujnik okna ochrony",
       advice_low: "Ochrona niepotrzebna", advice_moderate: "Okulary przeciwsłoneczne · SPF 30+ w południe", advice_high: "SPF 30+ · kapelusz · cień w południe",
       advice_very_high: "Unikaj słońca {from}–{to}", advice_extreme: "Zostań w domu, jeśli to możliwe", ed_show_advice: "Pokaż zalecenie ochrony", ed_icon: "Ikona (domyślnie animowana)",
-      ed_illustration: "Animowana ilustracja", ed_illustration_theme: "Motyw ilustracji", theme_auto: "Automatycznie (według motywu)", theme_day: "Dzień", theme_night: "Noc" };
+      ed_animations: "Animacje", ed_illustration: "Animowana ilustracja", ed_illustration_theme: "Motyw ilustracji", theme_auto: "Automatycznie (według motywu)", theme_day: "Dzień", theme_night: "Noc" };

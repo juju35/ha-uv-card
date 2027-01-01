@@ -6,4 +6,4 @@ export default { name: "УФ-індекс", low: "Низький", moderate: "П
       max_uv: "Макс.", protection: "Захист", protection_now: "Потрібен захист", ed_max_entity: "Датчик максимального УФ-індексу", ed_protection_entity: "Датчик періоду захисту",
       advice_low: "Захист не потрібен", advice_moderate: "Сонцезахисні окуляри · SPF 30+ опівдні", advice_high: "SPF 30+ · капелюх · тінь опівдні",
       advice_very_high: "Уникайте сонця {from}–{to}", advice_extreme: "За можливості залишайтеся в приміщенні", ed_show_advice: "Показувати пораду щодо захисту", ed_icon: "Значок (типово анімований)",
-      ed_illustration: "Анімована ілюстрація", ed_illustration_theme: "Тема ілюстрації", theme_auto: "Автоматично (за темою)", theme_day: "День", theme_night: "Ніч" };
+      ed_animations: "Анімації", ed_illustration: "Анімована ілюстрація", ed_illustration_theme: "Тема ілюстрації", theme_auto: "Автоматично (за темою)", theme_day: "День", theme_night: "Ніч" };

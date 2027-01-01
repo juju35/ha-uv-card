@@ -6,4 +6,4 @@ export default { name: "UV-index", low: "Alacsony", moderate: "Mérsékelt", hig
       max_uv: "Max.", protection: "Védelem", protection_now: "Védelem szükséges", ed_max_entity: "Maximális UV-index érzékelő", ed_protection_entity: "Védelmi időszak érzékelő",
       advice_low: "Nincs szükség védelemre", advice_moderate: "Napszemüveg · SPF 30+ délben", advice_high: "SPF 30+ · kalap · árnyék délben",
       advice_very_high: "Kerülje a napot {from}–{to}", advice_extreme: "Lehetőleg maradjon bent", ed_show_advice: "Védelmi tanács megjelenítése", ed_icon: "Ikon (alapértelmezés szerint animált)",
-      ed_illustration: "Animált illusztráció", ed_illustration_theme: "Az illusztráció témája", theme_auto: "Automatikus (a témát követi)", theme_day: "Nappal", theme_night: "Éjszaka" };
+      ed_animations: "Animációk", ed_illustration: "Animált illusztráció", ed_illustration_theme: "Az illusztráció témája", theme_auto: "Automatikus (a témát követi)", theme_day: "Nappal", theme_night: "Éjszaka" };

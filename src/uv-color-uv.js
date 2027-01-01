@@ -682,6 +682,7 @@ export class UvIndexCard extends HTMLElement {
         },
         { name: "icon", selector: { icon: {} } },
         { name: "illustration", default: true, selector: { boolean: {} } },
+        { name: "animations", default: true, selector: { boolean: {} } },
         { name: "illustration_theme", selector: { select: { mode: "dropdown", options: ["auto", "day", "night"].map((v) => ({ value: v, label: t(`theme_${v}`) })) } } },
         { name: "show_title", default: true, selector: { boolean: {} } },
         { name: "show_value", default: true, selector: { boolean: {} } },
@@ -762,6 +763,10 @@ export class UvIndexCard extends HTMLElement {
     this._viewObserver.observe(this._els.card);
   }
 
+  _still() {
+    return this._config?.animations === false || reducedMotion();
+  }
+
   _animationPaused() {
     return this._offscreen === true || document.visibilityState === "hidden";
   }
@@ -772,7 +777,7 @@ export class UvIndexCard extends HTMLElement {
     if (!this._els) return;
     this._els.card.toggleAttribute("data-paused", this._animationPaused());
     const svg = this._els.icon.querySelector("svg");
-    if (!svg || reducedMotion()) return;
+    if (!svg || this._still()) return;
     if (this._animationPaused()) svg.pauseAnimations?.();
     else svg.unpauseAnimations?.();
   }
@@ -997,7 +1002,7 @@ export class UvIndexCard extends HTMLElement {
   _renderIcon(index) {
     const { icon } = this._els;
     const custom = this._config.illustration ? null : this._config.icon;
-    const iconKey = custom ? `icon:${custom}` : String(index);
+    const iconKey = `${custom ? `icon:${custom}` : index}${this._still() ? "|still" : ""}`;
     if (iconKey === this._iconKey) return;
     this._iconKey = iconKey;
     if (custom) {
@@ -1009,7 +1014,7 @@ export class UvIndexCard extends HTMLElement {
     // SMIL ignores CSS media queries: honour prefers-reduced-motion by
     // freezing the rays' rotation on its first frame.
     const svg = icon.querySelector("svg");
-    if (reducedMotion()) {
+    if (this._still()) {
       svg?.pauseAnimations?.();
       svg?.setCurrentTime?.(0);
     } else if (this._animationPaused()) {
