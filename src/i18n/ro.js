@@ -6,4 +6,4 @@ export default { name: "Indice UV", low: "Scăzut", moderate: "Moderat", high: "
       max_uv: "Max.", protection: "Protecție", protection_now: "Protecție necesară", ed_max_entity: "Senzor de indice UV maxim", ed_protection_entity: "Senzor pentru intervalul de protecție",
       advice_low: "Nu este necesară protecția", advice_moderate: "Ochelari de soare · SPF 30+ la prânz", advice_high: "SPF 30+ · pălărie · umbră la prânz",
       advice_very_high: "Evitați soarele {from}–{to}", advice_extreme: "Rămâneți în casă dacă puteți", ed_show_advice: "Afișează sfatul de protecție", ed_icon: "Pictogramă (animată implicit)",
-      ed_illustration: "Ilustrație animată", ed_illustration_theme: "Tema ilustrației", theme_auto: "Automat (urmează tema)", theme_day: "Zi", theme_night: "Noapte" };
+      ed_animations: "Animații", ed_illustration: "Ilustrație animată", ed_illustration_theme: "Tema ilustrației", theme_auto: "Automat (urmează tema)", theme_day: "Zi", theme_night: "Noapte" };

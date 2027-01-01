@@ -6,4 +6,4 @@ export default { name: "UV-index", low: "Laag", moderate: "Matig", high: "Hoog",
       max_uv: "Max.", protection: "Bescherming", protection_now: "Bescherming nodig", ed_max_entity: "Sensor maximale UV-index", ed_protection_entity: "Sensor beschermingsperiode",
       advice_low: "Geen bescherming nodig", advice_moderate: "Zonnebril · SPF 30+ rond het middaguur", advice_high: "SPF 30+ · hoed · schaduw rond het middaguur",
       advice_very_high: "Vermijd de zon {from}–{to}", advice_extreme: "Blijf zo mogelijk binnen", ed_show_advice: "Beschermingsadvies tonen", ed_icon: "Pictogram (standaard geanimeerd)",
-      ed_illustration: "Geanimeerde illustratie", ed_illustration_theme: "Thema van de illustratie", theme_auto: "Automatisch (volgt het thema)", theme_day: "Dag", theme_night: "Nacht" };
+      ed_animations: "Animaties", ed_illustration: "Geanimeerde illustratie", ed_illustration_theme: "Thema van de illustratie", theme_auto: "Automatisch (volgt het thema)", theme_day: "Dag", theme_night: "Nacht" };

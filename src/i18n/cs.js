@@ -6,4 +6,4 @@ export default { name: "UV index", low: "Nízký", moderate: "Mírný", high: "V
       max_uv: "Max.", protection: "Ochrana", protection_now: "Nutná ochrana", ed_max_entity: "Senzor maximálního UV indexu", ed_protection_entity: "Senzor období ochrany",
       advice_low: "Ochrana není nutná", advice_moderate: "Sluneční brýle · SPF 30+ v poledne", advice_high: "SPF 30+ · klobouk · stín v poledne",
       advice_very_high: "Vyhněte se slunci {from}–{to}", advice_extreme: "Pokud možno zůstaňte uvnitř", ed_show_advice: "Zobrazit doporučení ochrany", ed_icon: "Ikona (ve výchozím stavu animovaná)",
-      ed_illustration: "Animovaná ilustrace", ed_illustration_theme: "Motiv ilustrace", theme_auto: "Automaticky (podle motivu)", theme_day: "Den", theme_night: "Noc" };
+      ed_animations: "Animace", ed_illustration: "Animovaná ilustrace", ed_illustration_theme: "Motiv ilustrace", theme_auto: "Automaticky (podle motivu)", theme_day: "Den", theme_night: "Noc" };

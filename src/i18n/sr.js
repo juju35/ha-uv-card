@@ -6,4 +6,4 @@ export default { name: "УВ индекс", low: "Низак", moderate: "Уме
       max_uv: "Макс.", protection: "Заштита", protection_now: "Потребна заштита", ed_max_entity: "Сензор максималног УВ индекса", ed_protection_entity: "Сензор периода заштите",
       advice_low: "Заштита није потребна", advice_moderate: "Наочаре за сунце · ЗФ 30+ у подне", advice_high: "ЗФ 30+ · шешир · хлад у подне",
       advice_very_high: "Избегавајте сунце {from}–{to}", advice_extreme: "Останите унутра ако је могуће", ed_show_advice: "Прикажи савет за заштиту", ed_icon: "Икона (подразумевано анимирана)",
-      ed_illustration: "Анимирана илустрација", ed_illustration_theme: "Тема илустрације", theme_auto: "Аутоматски (прати тему)", theme_day: "Дан", theme_night: "Ноћ" };
+      ed_animations: "Анимације", ed_illustration: "Анимирана илустрација", ed_illustration_theme: "Тема илустрације", theme_auto: "Аутоматски (прати тему)", theme_day: "Дан", theme_night: "Ноћ" };

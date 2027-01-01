@@ -6,4 +6,4 @@ export default { name: "UV-Index", low: "Niedrig", moderate: "Mäßig", high: "H
       max_uv: "Max.", protection: "Schutz", protection_now: "Schutz nötig", ed_max_entity: "Sensor für maximalen UV-Index", ed_protection_entity: "Sensor für Schutzzeitraum",
       advice_low: "Kein Schutz nötig", advice_moderate: "Sonnenbrille · LSF 30+ mittags", advice_high: "LSF 30+ · Hut · mittags Schatten",
       advice_very_high: "Sonne meiden {from}–{to}", advice_extreme: "Möglichst drinnen bleiben", ed_show_advice: "Schutzempfehlung anzeigen", ed_icon: "Symbol (standardmäßig animiert)",
-      ed_illustration: "Animierte Illustration", ed_illustration_theme: "Thema der Illustration", theme_auto: "Automatisch (folgt dem Design)", theme_day: "Tag", theme_night: "Nacht" };
+      ed_animations: "Animationen", ed_illustration: "Animierte Illustration", ed_illustration_theme: "Thema der Illustration", theme_auto: "Automatisch (folgt dem Design)", theme_day: "Tag", theme_night: "Nacht" };

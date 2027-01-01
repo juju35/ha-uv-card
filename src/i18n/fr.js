@@ -6,4 +6,4 @@ export default { name: "Indice UV", low: "Faible", moderate: "Modéré", high: "
       max_uv: "Max", protection: "Protection", protection_now: "Protection nécessaire", ed_max_entity: "Capteur d'indice UV max", ed_protection_entity: "Capteur de fenêtre de protection",
       advice_low: "Aucune protection nécessaire", advice_moderate: "Lunettes de soleil · SPF 30+ à midi", advice_high: "SPF 30+ · chapeau · ombre à midi",
       advice_very_high: "Évitez le soleil {from}–{to}", advice_extreme: "Restez à l'intérieur si possible", ed_show_advice: "Afficher le conseil de protection", ed_icon: "Icône (animée par défaut)",
-      ed_illustration: "Illustration animée", ed_illustration_theme: "Thème de l’illustration", theme_auto: "Automatique (suit le thème)", theme_day: "Jour", theme_night: "Nuit" };
+      ed_animations: "Animations", ed_illustration: "Illustration animée", ed_illustration_theme: "Thème de l’illustration", theme_auto: "Automatique (suit le thème)", theme_day: "Jour", theme_night: "Nuit" };

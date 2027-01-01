@@ -6,4 +6,4 @@ export default { name: "UV-indeks", low: "Nizek", moderate: "Zmeren", high: "Vis
       max_uv: "Najv.", protection: "Zaščita", protection_now: "Potrebna zaščita", ed_max_entity: "Senzor največjega UV-indeksa", ed_protection_entity: "Senzor obdobja zaščite",
       advice_low: "Zaščita ni potrebna", advice_moderate: "Sončna očala · SPF 30+ opoldne", advice_high: "SPF 30+ · klobuk · senca opoldne",
       advice_very_high: "Izogibajte se soncu {from}–{to}", advice_extreme: "Če je mogoče, ostanite v zaprtih prostorih", ed_show_advice: "Prikaži nasvet za zaščito", ed_icon: "Ikona (privzeto animirana)",
-      ed_illustration: "Animirana ilustracija", ed_illustration_theme: "Tema ilustracije", theme_auto: "Samodejno (sledi temi)", theme_day: "Dan", theme_night: "Noč" };
+      ed_animations: "Animacije", ed_illustration: "Animirana ilustracija", ed_illustration_theme: "Tema ilustracije", theme_auto: "Samodejno (sledi temi)", theme_day: "Dan", theme_night: "Noč" };
