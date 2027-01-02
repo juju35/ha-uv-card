@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.1 - 2027-01-02
+
+### Fixes
+- The icon of the header is now the one of the project: a sun and its rays, instead of the sun of the weather.
+
 ## 1.12.0 - 2027-01-01
 
 ### Features
