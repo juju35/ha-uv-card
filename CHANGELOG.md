@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.13.0 - 2027-01-02
 
 ### Features
 - `max_age` (seconds): past it, the current index is an *Old reading*, with its age and without advice, when its source dates its readings.
