@@ -100,7 +100,7 @@ entity: sensor.uv_index
 | `show_value` | boolean | `true`               | Show the numeric UV value.                               |
 | `show_label` | boolean | `true`               | Show the risk level (Low … Extreme) in the header: as a status pill after the title in the illustrated header, at the right in the classic one. |
 | `show_advice`| boolean | `true`               | Show the WHO sun protection advice under the value.      |
-| `icon`       | string  | animated icon        | An icon for the header badge (e.g. `mdi:sun-wireless`). Illustrated header: replaces the badge's sun (the animated icon stays in the scene); classic header: replaces the animated Meteocons icon of the current index. |
+| `icon`       | string  | animated icon        | An icon for the header badge (e.g. `mdi:sunglasses`). Illustrated header: replaces the badge's sun (the animated icon stays in the scene); classic header: replaces the animated Meteocons icon of the current index. |
 | `illustration` | boolean | `true`             | Illustrated header (beach scene, 90 px). `false` keeps the classic header with the risk level pill. |
 | `animations` | boolean | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | string | `auto`        | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night`. |
