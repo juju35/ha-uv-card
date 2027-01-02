@@ -1,12 +1,14 @@
 // The README still shots, kept free of Playwright and dist/ so the tests can check them.
 // Each <file>-dark shot is the dark twin of <file>: same width, config and states, only the theme changes.
+// The maximum is of today: one of a past day says so and loses its tick.
+const TODAY = new Date().toISOString().slice(0, 10);
 export const uv = (value) => ({
   "sensor.uv_index": { entity_id: "sensor.uv_index", state: String(value), attributes: { friendly_name: "UV index", unit_of_measurement: "UV index" } },
 });
 
 // OpenUV's daily max UV and protection window sensors, for the extra line.
 export const extra = {
-  "sensor.max_uv_index": { entity_id: "sensor.max_uv_index", state: "10.2", attributes: { time: "2026-07-01T13:20:00" } },
+  "sensor.max_uv_index": { entity_id: "sensor.max_uv_index", state: "10.2", attributes: { time: `${TODAY}T13:20:00` } },
   "binary_sensor.protection_window": {
     entity_id: "binary_sensor.protection_window",
     state: "on",

@@ -95,7 +95,8 @@ entity: sensor.uv_index
 | `entity`     | string  | **required**         | A sensor whose state is the UV index (0–11+), or a `weather` entity, whose `uv_index` attribute is read. |
 | `name`       | string  | entity friendly name | Title shown on the card.                                 |
 | `show_title` | boolean | `true`               | Show the title (the name), e.g. `false` under a section heading of your own. |
-| `max_entity` | string  | —                    | A sensor with the day's maximum UV index (OpenUV `sensor.*_max_uv_index`). Shows "Max 10 · 13:20" as the subtitle, the time from its `time` attribute, and a tick on the gauge at the max. |
+| `max_entity` | string  | —                    | A sensor with the day's maximum UV index (OpenUV `sensor.*_max_uv_index`). Shows "Max 10 · 13:20" as the subtitle, the time from its `time` attribute, and a tick on the gauge at the max. When `time` is of a past day (read in Home Assistant's time zone), it says "Yesterday · Max 5" and the tick goes. |
+| `max_age`    | number  | — (no limit)         | Seconds past which the current index is an *Old reading*: its age is shown, the gauge turns grey and the advice goes. Only when the source dates its readings (a `uv_time`, `time`, `timestamp`, `measured_at`, `observation_time`, `last_update` or `last_updated` attribute): a value that merely stays the same is never called old. |
 | `protection_entity` | string | —             | A binary sensor for the sun protection window (OpenUV `binary_sensor.*_protection_window`). Shows its `start_time`–`end_time` in the footer, highlighted while it is on; without times, "Protection needed" while it is on. |
 | `show_value` | boolean | `true`               | Show the numeric UV value.                               |
 | `show_label` | boolean | `true`               | Show the risk level (Low … Extreme) in the header: as a status pill after the title in the illustrated header, at the right in the classic one. |
