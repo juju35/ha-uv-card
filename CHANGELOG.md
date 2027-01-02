@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Features
+- `max_age` (seconds): past it, the current index is an *Old reading*, with its age and without advice, when its source dates its readings.
+
+### Fixes
+- A maximum of a past day no longer passes for today's: the subtitle says *Yesterday · Max 5* and the gauge loses its tick.
+
 ## 1.12.1 - 2027-01-02
 
 ### Fixes

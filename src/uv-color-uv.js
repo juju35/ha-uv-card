@@ -644,6 +644,46 @@ export function formatTime(value, hass, lang) {
   return formatWith(lang, options, date);
 }
 
+// The whole days between now and a date, in Home Assistant's time zone: -1 for yesterday. Null when the source gives no
+// date that can be read.
+export function dayOffset(value, hass, now = Date.now()) {
+  const date = value ? new Date(value) : null;
+  if (!date || Number.isNaN(date.getTime())) return null;
+  const dayOf = (d) => {
+    const options = { year: "numeric", month: "numeric", day: "numeric", timeZone: hass?.config?.time_zone };
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", options).formatToParts(d).map((x) => [x.type, Number(x.value)]));
+    return Date.UTC(parts.year, parts.month - 1, parts.day) / 86400000;
+  };
+  return dayOf(date) - dayOf(new Date(now));
+}
+
+// The day of a past maximum ("Yesterday", "12 Jun") in the card language.
+export function formatPastDay(offset, value, hass, lang) {
+  if (offset !== -1) return formatWith(lang, { day: "numeric", month: "short", timeZone: hass?.config?.time_zone }, new Date(value));
+  const text = relative(lang, "long", -1, "day");
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
+export function relative(lang, style, n, unit) {
+  try {
+    return new Intl.RelativeTimeFormat(lang, { numeric: "auto", style }).format(n, unit);
+  } catch {
+    return new Intl.RelativeTimeFormat(undefined, { numeric: "auto", style }).format(n, unit);
+  }
+}
+
+// When the source measured the current index, from its own attributes: Home Assistant's own dates only tell when the
+// value changed, and an index may rightly stay the same for hours.
+export const READ_AT = ["uv_time", "time", "timestamp", "measured_at", "observation_time", "last_update", "last_updated"];
+export function readAge(stateObj, now = Date.now()) {
+  for (const key of READ_AT) {
+    const v = stateObj?.attributes?.[key];
+    const ms = typeof v === "number" ? v * (v < 1e11 ? 1000 : 1) : v ? Date.parse(v) : NaN;
+    if (Number.isFinite(ms)) return Math.max(0, (now - ms) / 1000);
+  }
+  return null;
+}
+
 // A wall-clock hour ("11:00" / "11:00 AM") for the advice: no time zone, it is
 // the local midday window the WHO advice speaks of.
 export function formatHour(hour, hass, lang) {
@@ -666,6 +706,7 @@ export class UvIndexCard extends HTMLElement {
         { name: "name", selector: { text: {} } },
         { name: "max_entity", selector: { entity: { domain: "sensor" } } },
         { name: "protection_entity", selector: { entity: { domain: "binary_sensor" } } },
+        { name: "max_age", selector: { number: { min: 0, step: 60, mode: "box", unit_of_measurement: "s" } } },
         {
           type: "grid",
           name: "",
@@ -875,6 +916,15 @@ export class UvIndexCard extends HTMLElement {
     return need <= have + 0.01;
   }
 
+  // The age of the current index in minutes once past `max_age` (seconds), else null: also without the option, or when
+  // the source does not date its readings.
+  _staleMinutes(stateObj) {
+    const limit = Number(this._config.max_age);
+    if (!(limit > 0)) return null;
+    const age = readAge(stateObj);
+    return age !== null && age > limit ? Math.floor(age / 60) : null;
+  }
+
   // Cheap fingerprint of everything that affects the rendered output, so we
   // only touch the DOM when it changes.
   _signature(stateObj, text) {
@@ -888,7 +938,8 @@ export class UvIndexCard extends HTMLElement {
       stateObj ? stateObj.state : null,
       stateObj ? stateObj.attributes.friendly_name : null,
       this._hass ? this._hass.language : null,
-      max ? [max.state, max.attributes?.time] : null,
+      max ? [max.state, max.attributes?.time, dayOffset(max.attributes?.time, this._hass)] : null,
+      this._staleMinutes(stateObj),
       protection ? [protection.state, protection.attributes?.start_time, protection.attributes?.end_time] : null,
       locale ? [locale.time_format, locale.time_zone] : null,
       this._config.illustration ? isNight(this._hass, this._config) : null,
@@ -1064,20 +1115,22 @@ export class UvIndexCard extends HTMLElement {
 
     // A sensor that has not reported yet ("unknown") is told apart from one
     // that is offline ("unavailable").
-    const labelText = level ? t(level.key) : t(stateObj?.state === "unknown" ? "unknown" : "unavailable");
+    const stale = level ? this._staleMinutes(stateObj) : null;
+    const labelText = stale !== null ? t("stale") : level ? t(level.key) : t(stateObj?.state === "unknown" ? "unknown" : "unavailable");
 
     const { card, label, value, advice, gauge } = this._els;
     card.setAttribute("data-layout", this._config.layout);
     card.setAttribute("data-align", this._config.align);
     card.toggleAttribute("data-transparent", this._config.transparent);
     card.toggleAttribute("data-unavailable", !level);
+    card.toggleAttribute("data-stale", stale !== null);
     if (level) {
       card.setAttribute("data-level", String(levelIndex));
       card.style.setProperty("--uv-angle", `${gaugeAngle(rounded).toFixed(2)}deg`);
     } else {
       card.removeAttribute("data-level");
     }
-    card.style.setProperty("--uv-color", level ? `var(--uv-${level.key.replace("_", "-")})` : "var(--secondary-text-color)");
+    card.style.setProperty("--uv-color", level && stale === null ? `var(--uv-${level.key.replace("_", "-")})` : "var(--secondary-text-color)");
     this._els.name.textContent = name;
     this._els.name.hidden = !this._config.show_title;
     this._renderBanner(labelText);
@@ -1094,9 +1147,9 @@ export class UvIndexCard extends HTMLElement {
     advice.textContent = level
       ? t(`advice_${level.key}`).replace("{from}", formatHour(11, this._hass, lang)).replace("{to}", formatHour(16, this._hass, lang))
       : "";
-    advice.hidden = !this._config.show_advice || !level;
+    advice.hidden = !this._config.show_advice || !level || stale !== null;
 
-    this._renderMax(lang);
+    this._renderMax(lang, stale);
     this._renderProtection(lang);
     card.toggleAttribute("data-paused", this._animationPaused());
     this._fitLabel();
@@ -1116,26 +1169,35 @@ export class UvIndexCard extends HTMLElement {
     pill.hidden = !on || !this._config.show_label;
   }
 
-  // "Max 8 · 13:20" under the title from a max UV sensor (OpenUV: its "time"
-  // attribute), and the max tick on the gauge.
-  _renderMax(lang) {
+  // "Max 8 · 13:20" under the title from a max UV sensor (OpenUV: its "time" attribute), and the max tick on the gauge.
+  // A maximum of a past day says so ("Yesterday · Max 5") and has no tick: the gauge is today's. The age of a stale
+  // index comes first.
+  _renderMax(lang, stale = null) {
     const { card, sub, header } = this._els;
     const maxObj = this._hass?.states?.[this._config.max_entity];
     const maxText = maxObj ? String(maxObj.state).trim() : "";
     const maxRaw = maxText !== "" ? Number(maxText) : NaN;
-    const has = !!this._config.max_entity && Number.isFinite(maxRaw);
-    if (has) {
+    const hasMax = !!this._config.max_entity && Number.isFinite(maxRaw);
+    const parts = [];
+    if (stale !== null) parts.push(stale < 60 ? relative(lang, "short", -stale, "minute") : stale < 2880 ? relative(lang, "short", -Math.round(stale / 60), "hour") : relative(lang, "short", -Math.round(stale / 1440), "day"));
+    let today = false;
+    if (hasMax) {
       const rounded = Math.max(0, Math.round(maxRaw));
-      const at = formatTime(maxObj.attributes?.time, this._hass, lang);
-      sub.textContent = `${localize("max_uv", lang)} ${rounded}${at ? ` · ${at}` : ""}`;
-      sub.setAttribute("title", sub.textContent);
+      const time = maxObj.attributes?.time;
+      const offset = dayOffset(time, this._hass);
+      today = !(offset < 0);
+      const at = formatTime(time, this._hass, lang);
+      const max = `${localize("max_uv", lang)} ${rounded}`;
+      if (today) parts.push(max, ...(at ? [at] : []));
+      else parts.push(formatPastDay(offset, time, this._hass, lang), max);
       card.style.setProperty("--uv-max-angle", `${gaugeAngle(rounded).toFixed(2)}deg`);
-    } else {
-      sub.textContent = "";
     }
+    const has = parts.length > 0;
+    sub.textContent = parts.join(" · ");
+    if (has) sub.setAttribute("title", sub.textContent);
     sub.hidden = !has;
     header.toggleAttribute("data-sub", has);
-    card.toggleAttribute("data-max", has);
+    card.toggleAttribute("data-max", hasMax && today);
   }
 
   // "Protection 10:45–16:30" from a protection window binary sensor (OpenUV:

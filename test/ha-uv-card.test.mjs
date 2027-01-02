@@ -880,8 +880,16 @@ test("the card picker stub falls back to a weather entity with a UV index", () =
 });
 
 const MAX_TIME = "2026-07-01T11:20:00+00:00";
-function extraCard(states, locale, config = {}) {
+function extraCard(states, locale, config = {}, now = "2026-07-01T12:00:00+00:00") {
   const ctx = sandbox();
+  ctx.Date = class extends Date {
+    constructor(...args) {
+      super(...(args.length ? args : [now]));
+    }
+    static now() {
+      return Date.parse(now);
+    }
+  };
   vm.runInContext(source, ctx);
   const el = new (ctx.customElements.get("ha-uv-card"))();
   el.setConfig({ entity: "sensor.uv", language: "en", max_entity: "sensor.max_uv", protection_entity: "binary_sensor.protection", ...config });
@@ -899,6 +907,36 @@ test("the max UV subtitle shows the rounded max and its time in the server time 
   assert.equal(max.textContent, "Max 8 · 13:20");
   assert.equal("data-max" in card.attributes, true);
   assert.equal(card.style.props["--uv-max-angle"], "120.00deg");
+});
+
+test("a maximum of a past day says so and has no tick, the day being read in Home Assistant's time zone (#88)", () => {
+  const states = { "sensor.max_uv": { state: "5", attributes: { time: MAX_TIME } } };
+  const at = (now, attributes) => extraCard(attributes ? { "sensor.max_uv": { state: "5", attributes } } : states, { time_format: "24", time_zone: "server" }, {}, now);
+  // 22:30 UTC is already the next day in Paris
+  const next = at("2026-07-01T22:30:00+00:00");
+  assert.equal(next.max.textContent, "Yesterday · Max 5");
+  assert.equal("data-max" in next.card.attributes, false);
+  assert.equal(at("2026-07-01T21:30:00+00:00").max.textContent, "Max 5 · 13:20");
+  assert.equal(at("2026-07-04T10:00:00+00:00").max.textContent, "Jul 1 · Max 5");
+  for (const attributes of [{}, { time: "noon" }]) {
+    const undated = at("2026-07-04T10:00:00+00:00", attributes);
+    assert.equal(undated.max.textContent, "Max 5", "without a date, nothing is deduced");
+    assert.equal("data-max" in undated.card.attributes, true);
+  }
+});
+
+test("max_age: an index its source dates too far back is an old reading, without advice (#88)", () => {
+  const uv = (attributes, config) => extraCard({ "sensor.uv": { state: "4", attributes } }, undefined, { illustration: false, ...config });
+  const label = (c) => c.root.querySelector(".label").textContent;
+  const old = { time: "2026-07-01T09:00:00+00:00" };
+  const stale = uv(old, { max_age: 7200 });
+  assert.equal(label(stale), "Old reading");
+  assert.equal(stale.max.textContent, "3 hr. ago");
+  assert.equal(stale.root.querySelector(".advice").hidden, true);
+  assert.equal(stale.card.style.props["--uv-color"], "var(--secondary-text-color)");
+  assert.equal(label(uv(old, { max_age: 14400 })), "Moderate");
+  assert.equal(label(uv(old)), "Moderate", "off by default");
+  assert.equal(label(uv({}, { max_age: 1 })), "Moderate", "no date from the source: nothing is deduced");
 });
 
 test("the protection window follows the 12 h setting and is highlighted while on", () => {
